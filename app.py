@@ -20,11 +20,13 @@ def create_app() -> Flask:
 
     @app.get("/")
     def index():
+        app.logger.info("hello flask!")
         return jsonify({"message": "Hello, Flask!"})
 
     @app.get("/healthz")
     def healthz():
         # 簡単なヘルスチェック
+        app.logger.info("health check")
         return jsonify({"status": "ok", "time": time.time()})
 
     @app.post("/api/echo")
